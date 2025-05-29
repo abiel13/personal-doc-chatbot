@@ -29,7 +29,7 @@ const ChatPage = () => {
   };
 
   return (
-    <div className="flex flex-col h-screen bg-white w-full  dark:bg-[#131218] text-gray-900 dark:text-gray-100">
+    <div className="flex flex-col h-screen bg-white w-full px-4  dark:bg-[#131218] text-gray-900 dark:text-gray-100">
       <DocumentSelector
         documents={docs}
         selected={selectedDoc}
