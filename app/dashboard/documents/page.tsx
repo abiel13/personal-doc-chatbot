@@ -41,7 +41,7 @@ const DocumentsPage = () => {
           <h1 className="text-3xl font-bold text-[#4b3ca8] dark:text-white">
             Your Documents
           </h1>
-          <Link href="/documents/upload">
+          <Link href="/dashboard/documents/upload">
             <Button className="bg-[#4b3ca8] hover:bg-[#3c2f89] text-white">
               + Add Document
             </Button>

@@ -19,7 +19,7 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="sticky top-0 left-0 h-screen w-[15%] bg-[#f7f5ff] dark:bg-[#1c1c22] shadow-md px-5 py-6 flex flex-col justify-between">
+    <aside className="sticky top-0 left-0 h-screen w-[15%] bg-[#f7f5ff] dark:bg-[#1c1c22] shadow-md px-5 py-6 hidden flex-col justify-between md:flex ">
       {/* Logo */}
       <div>
         <div className="flex items-center gap-4 mb-10">
