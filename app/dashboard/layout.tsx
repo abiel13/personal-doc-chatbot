@@ -4,7 +4,7 @@ import React from "react";
 
 const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
   return (
-    <div className="bg-white relative flex  w-screen ">
+    <div className="bg-white relative flex  w-screen  h-screen overflow-hidden">
       <Sidebar />
       <section className=" w-full flex-1">
         <Header />

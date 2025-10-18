@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { Upload, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
+
 
 const UploadPage = () => {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
@@ -33,7 +33,7 @@ const UploadPage = () => {
       return;
     }
 
-    // TODO: Add upload logic (e.g. API call to backend + MongoDB + S3)
+  
     alert(`Uploading: ${selectedFile.name}`);
   };
 
