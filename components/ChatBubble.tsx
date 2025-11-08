@@ -8,12 +8,13 @@ type Props = {
 const ChatBubble = ({ message, sender }: Props) => {
   const isUser = sender === "user";
   return (
-    <div className={`w-full flex ${isUser ? "justify-end" : "justify-start"}`}>
+    <div className={`flex w-full ${isUser ? "justify-end" : "justify-start"}`}>
       <div
-        className={`max-w-[70%] px-4 py-3 my-2 rounded-xl text-sm 
-          ${isUser
-            ? "bg-[#4b3ca8] text-white dark:bg-[#6d62d7]"
-            : "bg-gray-200 text-gray-800 dark:bg-[#2a2a38] dark:text-gray-100"}`}
+        className={`relative my-2 max-w-[72%] rounded-2xl border px-5 py-3 text-sm shadow transition ${
+          isUser
+            ? "border-emerald-400/30 bg-gradient-to-br from-emerald-400 via-emerald-500 to-cyan-500 text-slate-950 shadow-emerald-500/30"
+            : "border-white/10 bg-white/8 text-slate-200 shadow-black/20 backdrop-blur-xl"
+        }`}
       >
         {message}
       </div>

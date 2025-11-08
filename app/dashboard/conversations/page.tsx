@@ -38,9 +38,7 @@ const mockConversations: ChatThread[] = [
 ];
 
 const ConversationsPage = () => {
-  const [conversations, setConversations] = useState<ChatThread[]>(
-    mockConversations
-  );
+  const [conversations, setConversations] = useState<ChatThread[]>(mockConversations);
 
   const togglePin = (id: string) => {
     setConversations((prev) =>
@@ -64,71 +62,70 @@ const ConversationsPage = () => {
   );
 
   return (
-    <div className="min-h-screen bg-[#f7f5ff] dark:bg-[#131218] p-6">
-      <div className="max-w-4xl mx-auto">
-        <h1 className="text-3xl font-bold text-[#4b3ca8] dark:text-white mb-6">
-          Your Conversations
-        </h1>
+    <div className="mx-auto flex max-w-5xl flex-col gap-6 text-slate-200">
+      <div className="rounded-[32px] border border-white/10 bg-white/5 px-6 py-5 shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
+        <h1 className="text-2xl font-semibold text-white">Conversation History</h1>
+        <p className="text-sm text-slate-300">
+          Pin important threads, archive completed chats, and jump back into active workflows.
+        </p>
+      </div>
 
-        {sortedChats.length === 0 ? (
-          <p className="text-gray-600 dark:text-gray-400">No conversations yet.</p>
-        ) : (
-          <div className="space-y-4">
-            {sortedChats.map((chat) => (
-              <div
-                key={chat.id}
-                className="bg-white dark:bg-[#1b1b26] p-4 rounded-2xl shadow flex justify-between items-start"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="bg-[#4b3ca8] p-2 rounded-xl text-white">
-                    <MessageCircle size={24} />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-[#1e1b2e] dark:text-white">
-                      {chat.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Document: {chat.document}
-                    </p>
-                    <p className="text-xs text-gray-500 dark:text-gray-500">
-                      Last active: {chat.lastActive}
-                    </p>
-                  </div>
+      {sortedChats.length === 0 ? (
+        <div className="rounded-[32px] border border-white/10 bg-white/5 p-10 text-center text-sm text-slate-400 shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
+          No conversations yet. Start a new chat to see it appear here.
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {sortedChats.map((chat) => (
+            <div
+              key={chat.id}
+              className="flex flex-col justify-between gap-4 rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-lg shadow-emerald-500/10 backdrop-blur-xl md:flex-row md:items-center"
+            >
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-200">
+                  <MessageCircle size={22} />
                 </div>
-
-                <div className="flex gap-2 items-start">
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => togglePin(chat.id)}
-                  >
-                    <Star
-                      size={20}
-                      className={cn(
-                        "transition",
-                        chat.isPinned ? "fill-yellow-400 text-yellow-500" : "text-gray-500"
-                      )}
-                    />
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    onClick={() => deleteChat(chat.id)}
-                  >
-                    <Trash2 className="text-red-500" size={20} />
-                  </Button>
-                  <Button
-                    onClick={() => reopenChat(chat.id)}
-                    className="bg-[#4b3ca8] hover:bg-[#3c2f89] text-white"
-                  >
-                    Reopen
-                  </Button>
+                <div>
+                  <h3 className="text-lg font-semibold text-white">{chat.title}</h3>
+                  <p className="text-sm text-slate-400">Document: {chat.document}</p>
+                  <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Last active · {chat.lastActive}</p>
                 </div>
               </div>
-            ))}
-          </div>
-        )}
-      </div>
+
+              <div className="flex items-center gap-2 self-end text-sm md:self-center">
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => togglePin(chat.id)}
+                  className="h-9 w-9 rounded-xl border border-white/10 bg-white/5 text-slate-300 transition hover:border-emerald-400/40 hover:text-emerald-200"
+                >
+                  <Star
+                    size={18}
+                    className={cn(
+                      "transition",
+                      chat.isPinned ? "fill-yellow-400 text-yellow-500" : "text-slate-400"
+                    )}
+                  />
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  onClick={() => deleteChat(chat.id)}
+                  className="h-9 w-9 rounded-xl border border-white/10 bg-white/5 text-red-400 transition hover:border-red-400/40 hover:text-red-300"
+                >
+                  <Trash2 size={18} />
+                </Button>
+                <Button
+                  onClick={() => reopenChat(chat.id)}
+                  className="rounded-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-500 px-4 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:shadow-emerald-400/50"
+                >
+                  Reopen
+                </Button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

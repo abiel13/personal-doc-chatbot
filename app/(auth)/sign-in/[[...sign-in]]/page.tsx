@@ -26,7 +26,7 @@ const appearance = {
       background:
         "linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(17, 24, 39, 0.92))",
       border: "1px solid rgba(148, 163, 184, 0.18)",
-      borderRadius: "15px",
+      borderRadius: "18px",
       boxShadow: "0 36px 90px rgba(16, 185, 129, 0.18)",
       padding: "48px 44px",
     },
@@ -139,7 +139,7 @@ export default function Page() {
       </div>
 
       <div className="flex-1">
-        <SignIn appearance={appearance} redirectUrl="/dashboard" afterSignInUrl="/dashboard" afterSignUpUrl="/dashboard" />
+        <SignIn appearance={appearance} />
       </div>
     </div>
   );

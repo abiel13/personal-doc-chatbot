@@ -35,55 +35,55 @@ const DocumentsPage = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f5ff] dark:bg-[#131218] p-6">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold text-[#4b3ca8] dark:text-white">
-            Your Documents
-          </h1>
-          <Link href="/dashboard/documents/upload">
-            <Button className="bg-[#4b3ca8] hover:bg-[#3c2f89] text-white">
-              + Add Document
-            </Button>
-          </Link>
+    <div className="mx-auto flex max-w-6xl flex-col gap-6 text-slate-200">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[32px] border border-white/10 bg-white/5 px-6 py-5 shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
+        <div>
+          <h1 className="text-2xl font-semibold text-white">Document Library</h1>
+          <p className="text-sm text-slate-300">
+            Keep your sources synced and permissioned so every answer is grounded in the right knowledge.
+          </p>
         </div>
-
-        {documents.length === 0 ? (
-          <p className="text-gray-600 dark:text-gray-400">No documents yet.</p>
-        ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {documents.map((doc) => (
-              <div
-                key={doc.id}
-                className="bg-white dark:bg-[#1b1b26] p-4 rounded-2xl shadow flex flex-col justify-between h-full"
-              >
-                <div className="flex items-start gap-4">
-                  <div className="bg-[#4b3ca8] p-2 rounded-xl">
-                    <FileText size={28} color="white" />
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="text-lg font-semibold text-[#1e1b2e] dark:text-white">
-                      {doc.title}
-                    </h3>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">
-                      Type: {doc.type}
-                    </p>
-                    <p className="text-xs text-gray-400 mt-1">
-                      Added: {doc.createdAt}
-                    </p>
-                  </div>
-                  <button
-                    onClick={() => handleDelete(doc.id)}
-                    className="hover:text-red-600 transition-colors"
-                  >
-                    <Trash2 size={20} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+        <Link href="/dashboard/documents/upload">
+          <Button className="rounded-full bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-500 px-5 py-2 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:shadow-emerald-400/50">
+            + Add Document
+          </Button>
+        </Link>
       </div>
+
+      {documents.length === 0 ? (
+        <div className="rounded-[32px] border border-white/10 bg-white/5 p-10 text-center text-sm text-slate-400 shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
+          No documents yet. Upload your first file to start chatting with your knowledge base.
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+          {documents.map((doc) => (
+            <div
+              key={doc.id}
+              className="flex h-full flex-col justify-between gap-4 rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-lg shadow-emerald-500/10 backdrop-blur-xl"
+            >
+              <div className="flex items-start gap-4">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl border border-emerald-400/30 bg-emerald-500/10 text-emerald-200">
+                  <FileText size={22} />
+                </div>
+                <div className="flex-1">
+                  <h3 className="text-lg font-semibold text-white">{doc.title}</h3>
+                  <p className="text-xs uppercase tracking-[0.3em] text-slate-400">{doc.type}</p>
+                  <p className="mt-2 text-xs text-slate-500">Added · {doc.createdAt}</p>
+                </div>
+                <button
+                  onClick={() => handleDelete(doc.id)}
+                  className="rounded-full border border-white/10 bg-white/5 p-2 text-slate-400 transition hover:border-red-400/40 hover:text-red-300"
+                >
+                  <Trash2 size={16} />
+                </button>
+              </div>
+              <button className="text-left text-xs font-semibold text-emerald-200 transition hover:text-emerald-100">
+                View insights →
+              </button>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

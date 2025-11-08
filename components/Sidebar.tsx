@@ -19,29 +19,22 @@ const Sidebar = () => {
   };
 
   return (
-    <aside className="sticky top-0 left-0 h-screen w-[15%] bg-[#f7f5ff] dark:bg-[#1c1c22] shadow-md px-5 py-6 hidden flex-col justify-between md:flex ">
-      {/* Logo */}
-      <div>
-        <div className="flex items-center gap-4 mb-10">
-          <div className="w-14 h-14 bg-black dark:bg-white rounded-full flex items-center justify-center">
-            <h3 className="font-bold text-white dark:text-black text-2xl">
-              PDC
-            </h3>
+    <aside className="sticky left-0 top-0 hidden h-screen w-[270px] flex-col justify-between border-r border-white/5 bg-slate-950/75 px-6 py-8 backdrop-blur-2xl md:flex">
+      <div className="space-y-10">
+        <div className="flex items-center gap-3 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 via-slate-950 to-slate-950 px-4 py-4 shadow-lg shadow-emerald-500/10">
+          <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gradient-to-br from-emerald-400 to-cyan-500 text-slate-950 font-semibold">
+            PDC
           </div>
-          <h3 className="font-bold text-lg text-gray-800 dark:text-gray-200 leading-tight">
-            Personal Doc
-            <br />
-            Chatbot
-          </h3>
+          <div>
+            <p className="text-base font-semibold text-white">Personal Doc</p>
+            <p className="text-xs uppercase tracking-[0.35em] text-emerald-200">Chatbot</p>
+          </div>
         </div>
 
-        {/* Nav Sections */}
         <div className="space-y-8">
           {Object.entries(groupedRoutes).map(([section, routes]) => (
-            <div key={section}>
-              <p className="text-xs uppercase tracking-wide text-gray-500 dark:text-gray-400 mb-2 px-2">
-                {section}
-              </p>
+            <div key={section} className="space-y-3">
+              <p className="text-[11px] uppercase tracking-[0.4em] text-slate-400">{section}</p>
               <nav className="flex flex-col gap-2">
                 {routes.map((route, index) => {
                   const isActive = pathname === route.path;
@@ -49,16 +42,27 @@ const Sidebar = () => {
                     <Link
                       key={index}
                       href={route.path}
-                      className={`flex items-center gap-3 px-4 py-2 rounded-lg transition-all
-                        ${
-                          isActive
-                            ? "bg-[#e4defb] dark:bg-[#302d42] text-[#4b3ca8] dark:text-white font-semibold"
-                            : "text-gray-600 dark:text-gray-300 hover:bg-[#e9e6fd] dark:hover:bg-[#2d2c3c]"
-                        }
-                      `}
+                      className={`group flex items-center justify-between rounded-2xl px-4 py-3 text-sm capitalize transition`}
                     >
-                      <route.Icon size={20} />
-                      <span className="text-sm capitalize">{route.name}</span>
+                      <div className="flex items-center gap-3">
+                        <span
+                          className={`flex h-9 w-9 items-center justify-center rounded-xl border text-slate-300 transition ${isActive
+                              ? "border-emerald-400/40 bg-emerald-500/10 text-emerald-200"
+                              : "border-white/5 bg-white/5 group-hover:border-emerald-400/30 group-hover:text-emerald-200"
+                            }`}
+                        >
+                          <route.Icon size={18} />
+                        </span>
+                        <span
+                          className={`font-medium transition ${isActive ? "text-white" : "text-slate-300 group-hover:text-emerald-100"
+                            }`}
+                        >
+                          {route.name}
+                        </span>
+                      </div>
+                      {isActive && (
+                        <span className="h-2 w-2 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-500 shadow-[0_0_10px_rgba(16,185,129,0.7)]" />
+                      )}
                     </Link>
                   );
                 })}
@@ -68,11 +72,20 @@ const Sidebar = () => {
         </div>
       </div>
 
-      <ModeToggle />
-      {/* Footer */}
-      <div className="text-xs text-gray-400 dark:text-gray-500 text-center mt-6">
-        <p>© {new Date().getFullYear()} PDC</p>
-        <p className="text-[10px]">All rights reserved</p>
+      <div className="space-y-6">
+        <div className="rounded-2xl border border-white/10 bg-white/5 p-4 text-xs text-slate-300">
+          <p className="font-semibold text-white">Need a hand?</p>
+          <p className="mt-1 text-[11px] text-slate-400">
+            Our team can help connect new data sources or tune your copilot.
+          </p>
+          <button className="mt-3 w-full rounded-full bg-gradient-to-r from-emerald-400 to-cyan-500 py-2 text-xs font-semibold text-slate-950 shadow-lg shadow-emerald-500/30 transition hover:shadow-emerald-400/50">
+            Book onboarding
+          </button>
+        </div>
+        <ModeToggle />
+        <div className="text-center text-[11px] uppercase tracking-[0.3em] text-slate-500">
+          © {new Date().getFullYear()} PDC
+        </div>
       </div>
     </aside>
   );

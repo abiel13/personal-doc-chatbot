@@ -14,51 +14,45 @@ import { plans } from "@/constants/subscriptionplans";
 const SubscriptionPage = () => {
   return (
     <TooltipProvider>
-      <div className="min-h-screen bg-[#f7f5ff] dark:bg-[#131218] p-8">
-        <div className="max-w-6xl mx-auto text-center mb-10">
-          <h1 className="text-4xl font-bold text-[#4b3ca8] dark:text-white">
-            Choose Your Plan
-          </h1>
-          <p className="text-gray-600 dark:text-gray-300 mt-2">
-            Upgrade to unlock powerful features and get the most out of your documents.
+      <div className="mx-auto flex max-w-6xl flex-col gap-8 text-slate-200">
+        <div className="rounded-[32px] border border-white/10 bg-white/5 px-6 py-6 text-center shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
+          <h1 className="text-3xl font-semibold text-white">Choose Your Plan</h1>
+          <p className="mt-2 text-sm text-slate-300">
+            Unlock advanced retrieval, analytics, and collaboration features to scale Personal Doc Chatbot across teams.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-6xl mx-auto">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {plans.map((plan, idx) => (
             <div
               key={idx}
-              className={`relative rounded-2xl shadow-md border p-6 flex flex-col justify-between transition-all 
-              ${
+              className={`relative flex h-full flex-col justify-between rounded-[32px] border p-6 shadow-lg transition backdrop-blur-xl ${
                 plan.name === "Pro"
-                  ? "bg-[#ebe9ff] dark:bg-[#28254a] border-[#b5aafc]"
-                  : "bg-white dark:bg-[#1b1b26] border-gray-200 dark:border-gray-700"
+                  ? "border-emerald-400/60 bg-gradient-to-br from-emerald-500/15 via-slate-950/70 to-cyan-500/10 shadow-emerald-500/20"
+                  : "border-white/10 bg-white/5 shadow-emerald-500/10"
               }`}
             >
-              {/* Most Popular Badge */}
               {plan.mostPopular && (
-                <div className="absolute -top-3 right-4 bg-[#4b3ca8] text-white text-xs font-bold px-3 py-1 rounded-full shadow-md">
+                <div className="absolute -top-3 right-4 rounded-full bg-gradient-to-r from-emerald-400 to-cyan-500 px-3 py-1 text-[10px] font-semibold uppercase tracking-[0.3em] text-slate-950 shadow-lg shadow-emerald-500/40">
                   Most Popular
                 </div>
               )}
 
-              <div>
-                <h2 className="text-2xl font-semibold mb-2">{plan.name}</h2>
-                <p className="text-3xl font-bold text-[#4b3ca8] dark:text-[#c2b8ff]">
-                  {plan.price}
-                </p>
+              <div className="space-y-4">
+                <div>
+                  <h2 className="text-xl font-semibold text-white">{plan.name}</h2>
+                  <p className="text-3xl font-bold text-emerald-200">{plan.price}</p>
+                </div>
 
-                <ul className="mt-4 space-y-3 text-sm text-gray-700 dark:text-gray-300">
+                <ul className="space-y-3 text-sm text-slate-300">
                   {plan.features.map((feature, i) => (
                     <li key={i} className="flex items-center gap-2">
-                      <CheckCircle className="text-green-600 dark:text-green-400 w-4 h-4" />
+                      <CheckCircle className="h-4 w-4 text-emerald-300" />
                       <Tooltip>
                         <TooltipTrigger asChild>
                           <span className="cursor-help">{feature.label}</span>
                         </TooltipTrigger>
-                        <TooltipContent className="text-xs max-w-xs">
-                          {feature.hint}
-                        </TooltipContent>
+                        <TooltipContent className="max-w-xs text-xs">{feature.hint}</TooltipContent>
                       </Tooltip>
                     </li>
                   ))}
@@ -67,10 +61,10 @@ const SubscriptionPage = () => {
 
               <button
                 disabled={plan.disabled}
-                className={`mt-6 px-4 py-2 text-white rounded-lg font-medium transition-colors ${
+                className={`mt-6 rounded-full px-5 py-3 text-sm font-semibold transition ${
                   plan.disabled
-                    ? "bg-gray-400 cursor-not-allowed"
-                    : "bg-[#4b3ca8] hover:bg-[#3c2f89]"
+                    ? "cursor-not-allowed border border-white/10 bg-white/5 text-slate-500"
+                    : "bg-gradient-to-r from-emerald-400 via-emerald-500 to-cyan-500 text-slate-950 shadow-lg shadow-emerald-500/30 hover:shadow-emerald-400/50"
                 }`}
               >
                 {plan.buttonText}
