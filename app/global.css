@@ -150,23 +150,3 @@ body{
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
 
-.robot-head {
-  background: linear-gradient(145deg, #4b5563, #374151);
-  box-shadow: 
-    0 10px 20px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.robot-body {
-  background: linear-gradient(145deg, #6b7280, #4b5563);
-  box-shadow: 
-    0 8px 16px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
-
-.robot-limb {
-  background: linear-gradient(145deg, #6b7280, #4b5563);
-  box-shadow: 
-    0 4px 8px rgba(0, 0, 0, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.1);
-}
