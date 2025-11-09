@@ -1,8 +1,19 @@
+'use client'
 import { UserButton } from "@clerk/nextjs";
 import { Sparkles, Search, Plus } from "lucide-react";
 import React from "react";
+import { usePathname } from "next/navigation";
 
 const Header = () => {
+  const pathname = usePathname();
+  const hideHeader =
+    pathname?.startsWith('/dashboard/documents/') &&
+    !pathname.endsWith('/upload') &&
+    pathname.split('/').length === 4;
+
+  if (hideHeader) {
+    return null;
+  }
   return (
     <header className="px-5 pt-6 md:px-10">
       <div className="flex flex-col gap-5 rounded-[28px] border border-white/10 bg-white/5 px-5 py-4 shadow-lg shadow-emerald-500/10 backdrop-blur-xl md:flex-row md:items-center md:justify-between md:px-8 md:py-5">

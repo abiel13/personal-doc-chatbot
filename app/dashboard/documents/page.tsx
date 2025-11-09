@@ -1,38 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import { Trash2, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { getUserDocuments } from "@/lib/actions/docs.actions";
 
-const mockDocuments = [
-  {
-    id: "1",
-    title: "Resume 2025",
-    type: "PDF",
-    createdAt: "May 12, 2025",
-  },
-  {
-    id: "2",
-    title: "Budget Plan",
-    type: "Excel",
-    createdAt: "April 22, 2025",
-  },
-  {
-    id: "3",
-    title: "Meeting Notes",
-    type: "Word Doc",
-    createdAt: "March 18, 2025",
-  },
-];
 
 const DocumentsPage = () => {
-  const [documents, setDocuments] = useState(mockDocuments);
+  const [documents, setDocuments] = useState<any[]>([]);
+
+const fetchDocuments = useCallback(async () => {
+  try {
+    const documentdata = await getUserDocuments()
+    console.log(documents, 'documents got fetched')
+    setDocuments(documentdata);
+  } catch (error: any) {
+    console.error("Error fetching user documents:", error)
+  }
+}, [])
 
   const handleDelete = (id: string) => {
     const filtered = documents.filter((doc) => doc.id !== id);
     setDocuments(filtered);
   };
+
+  useEffect(() => {
+    fetchDocuments()
+  }, [fetchDocuments])
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-6 text-slate-200">
@@ -57,8 +52,7 @@ const DocumentsPage = () => {
       ) : (
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {documents.map((doc) => (
-            <div
-              key={doc.id}
+            <Link href={`/dashboard/documents/${doc._id}`} key={doc._id}
               className="flex h-full flex-col justify-between gap-4 rounded-[28px] border border-white/10 bg-white/5 p-5 shadow-lg shadow-emerald-500/10 backdrop-blur-xl"
             >
               <div className="flex items-start gap-4">
@@ -68,7 +62,7 @@ const DocumentsPage = () => {
                 <div className="flex-1">
                   <h3 className="text-lg font-semibold text-white">{doc.title}</h3>
                   <p className="text-xs uppercase tracking-[0.3em] text-slate-400">{doc.type}</p>
-                  <p className="mt-2 text-xs text-slate-500">Added · {doc.createdAt}</p>
+                  <p className="mt-2 text-xs text-slate-500">Added · {new Date(doc.createdAt).toLocaleDateString()}</p>
                 </div>
                 <button
                   onClick={() => handleDelete(doc.id)}
@@ -77,10 +71,8 @@ const DocumentsPage = () => {
                   <Trash2 size={16} />
                 </button>
               </div>
-              <button className="text-left text-xs font-semibold text-emerald-200 transition hover:text-emerald-100">
-                View insights →
-              </button>
-            </div>
+          
+            </Link>
           ))}
         </div>
       )}

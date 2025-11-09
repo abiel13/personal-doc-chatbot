@@ -4,6 +4,8 @@ import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import Link from 'next/link'
+import { useUser } from '@clerk/nextjs'
+import { redirect } from 'next/navigation'
 
 const features = [
   {
@@ -75,6 +77,11 @@ let isGsapRegistered = false
 
 const PersonalDocChatbotLanding = () => {
   const pageRef = useRef<HTMLDivElement | null>(null)
+  const { user: clerkUser } = useUser()
+
+  if (clerkUser?.id) {
+    redirect('/dashboard')
+  }
 
   useEffect(() => {
     if (!isGsapRegistered) {
