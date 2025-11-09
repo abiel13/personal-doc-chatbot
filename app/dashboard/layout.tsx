@@ -1,8 +1,17 @@
 import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import React from "react";
 
-const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
+const DashboardLayout = async ({ children }: { children: React.ReactNode }) => {
+  const cookieStore = await cookies();
+  const userCookie = cookieStore.get('user');
+
+  if (!userCookie) {
+    return redirect('/onboard-user');
+  }
+
   return (
     <div className="relative flex min-h-screen w-full overflow-hidden bg-slate-950 text-white">
       <div className="pointer-events-none absolute inset-0">
