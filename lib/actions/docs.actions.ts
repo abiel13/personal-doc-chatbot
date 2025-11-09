@@ -1,30 +1,42 @@
 "use server";
-import axios from "axios";
 
-const baseurl = process.env.NEXT_BASE_URL;
+const baseurl = process.env.NEXT_BASE_URL || "http://localhost:8081";
+console.log(baseurl);
 
-export async function createUserDocument(file: File) {
+export async function createUserDocument(formData: FormData, clerkId: string) {
   try {
-    const resposne = axios.post(`${baseurl}/upload-documents`);
-  } catch (error: any) {
-    throw new Error(error.message);
-  }
-}
+    const uploadUrl = `${baseurl}/upload-documents/${clerkId}`;
 
-export async function getUserDocuments(userId: string) {
-  try {
-    const userdocs = axios.get(`${baseurl}/documents'`);
-    return userdocs;
-  } catch (error: any) {
-    throw new Error(error.message);
-  }
-}
+    const response = await fetch(uploadUrl, {
+      method: "POST",
+      body: formData,
+      cache: "no-store",
+    });
 
-
-export async function getDocument (userId:string,docuemntId:string){
-    try {
-        const userdoc = axios.get(`${baseurl}/documents/:id`)
-    } catch (error:any) {
-        throw new Error(error.message)
+    if (!response.ok) {
+      let message = `Upload failed with status ${response.status}`;
+      try {
+        const payload = await response.json();
+        message =
+          payload?.message ||
+          payload?.error ||
+          payload?.description ||
+          message;
+      } catch {
+        const text = await response.text();
+        if (text) {
+          message = text;
+        }
+      }
+      throw new Error(message);
     }
+
+    const data = await response.json();
+    console.log(JSON.parse(JSON.stringify(data)));
+    return JSON.parse(JSON.stringify(data));
+  } catch (error: any) {
+    console.error("Document upload failed:", error);
+    throw new Error(error?.message || "Unexpected error uploading document.");
+  }
 }
+

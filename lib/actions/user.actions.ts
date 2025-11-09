@@ -1,17 +1,11 @@
 'use server'
 
 import { cookies } from 'next/headers'
-import { http } from './http'
+import { extractMessage, http } from './http'
 
-type ApiMessage = {
-    message?: string
-    error?: string
-}
 
-const extractMessage = (error: any, fallback: string) => {
-    const data = error?.response?.data as ApiMessage | undefined
-    return data?.message || data?.error || error?.message || fallback
-}
+
+
 
 export async function registerUser(clerkId: string) {
     try {

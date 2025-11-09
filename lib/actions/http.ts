@@ -3,7 +3,14 @@ import axios from 'axios'
 const baseURL =
     process.env.NEXT_PUBLIC_API_BASE_URL ||
     process.env.NEXT_BASE_URL ||
-    'http://localhost:8081'
+    'http://localhost:8081';
+
+
+
+type ApiMessage = {
+        message?: string
+        error?: string
+    }
 
 export const http = axios.create({
     baseURL,
@@ -24,7 +31,7 @@ http.interceptors.response.use(
                 // eslint-disable-next-line no-param-reassign
                 response.data = JSON.parse(response.data)
             } catch {
-                // keep original string if parsing fails
+             
             }
         }
         return response
@@ -35,9 +42,16 @@ http.interceptors.response.use(
                 // eslint-disable-next-line no-param-reassign
                 error.response.data = JSON.parse(error.response.data)
             } catch {
-                // no-op
+               
             }
         }
         return Promise.reject(error)
     }
 )
+
+
+
+export const extractMessage = (error: any, fallback: string) => {
+    const data = error?.response?.data as ApiMessage | undefined
+    return data?.message || data?.error || error?.message || fallback
+}
