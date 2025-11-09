@@ -4,7 +4,6 @@ import React from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { ModeToggle } from "@/components/ModeToggle";
 import { Separator } from "@/components/ui/separator";
 
 const SettingsPage = () => {
@@ -90,16 +89,7 @@ const SettingsPage = () => {
         </Button>
       </section>
 
-      <section className="rounded-[32px] border border-white/10 bg-white/5 px-6 py-6 shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-white">Preferences</h2>
-            <p className="text-xs text-slate-400">Toggle dark mode for late-night reviews.</p>
-          </div>
-          <ModeToggle />
-        </div>
-      </section>
-
+    
       <section className="rounded-[32px] border border-white/10 bg-white/5 px-6 py-6 shadow-lg shadow-emerald-500/10 backdrop-blur-xl">
         <h2 className="text-lg font-semibold text-white">Subscription</h2>
         <p className="text-xs text-slate-400">You&apos;re currently on the Pro plan. Track usage and billing here.</p>

@@ -4,7 +4,7 @@ import { navroutes } from "@/constants/navItems";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React from "react";
-import { ModeToggle } from "./ModeToggle";
+
 
 const Sidebar = () => {
   const pathname = usePathname();
@@ -82,7 +82,7 @@ const Sidebar = () => {
             Book onboarding
           </button>
         </div>
-        <ModeToggle />
+    
         <div className="text-center text-[11px] uppercase tracking-[0.3em] text-slate-500">
           © {new Date().getFullYear()} PDC
         </div>
